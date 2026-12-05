@@ -16,7 +16,7 @@ BAR_COLORS = {"hunger": (220, 140, 60), "energy": (90, 190, 110),
               "curiosity": (90, 150, 230), "stress": (210, 80, 80)}
 
 
-def run_windowed(config: Config, memory: MemoryStore) -> None:
+def run_windowed(config: Config, memory: MemoryStore, brain=None) -> None:
     import pygame
 
     pygame.init()
@@ -24,7 +24,7 @@ def run_windowed(config: Config, memory: MemoryStore) -> None:
     pygame.display.set_caption("DIGI-CAT prototype v0.1")
     font = pygame.font.Font(None, 22)
     clock = pygame.time.Clock()
-    sim = Simulation(config, memory=memory)
+    sim = Simulation(config, memory=memory, brain=brain)
 
     speed, paused, running = 1, False, True
     sim_dt = 1 / 60
